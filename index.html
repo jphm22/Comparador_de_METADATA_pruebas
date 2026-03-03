@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Comparador Auditoría Metadata</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<header>
+<h1>Comparador de Metadata</h1>
+<p class="subtitle">Auditoría estructural por variable</p>
+</header>
+
+<section class="summary">
+<div class="card">
+<h3>Variables Modificadas</h3>
+<span id="modCount">0</span>
+</div>
+
+<div class="card blue">
+<h3>Solo en Lienzo 1</h3>
+<span id="only1Count">0</span>
+</div>
+
+<div class="card purple">
+<h3>Solo en Lienzo 2</h3>
+<span id="only2Count">0</span>
+</div>
+</section>
+
+<div class="container">
+
+<div class="panel">
+<h2>Lienzo 1</h2>
+<textarea id="text1"></textarea>
+
+<div class="controls">
+<button onclick="nextDiff(1)">Siguiente Diferencia</button>
+</div>
+
+<div id="view1" class="viewer"></div>
+</div>
+
+<div class="panel">
+<h2>Lienzo 2</h2>
+<textarea id="text2"></textarea>
+
+<div class="controls">
+<button onclick="nextDiff(2)">Siguiente Diferencia</button>
+</div>
+
+<div id="view2" class="viewer"></div>
+</div>
+
+</div>
+
+<div class="main-controls">
+<button class="primary" onclick="comparar()">Comparar</button>
+<button class="secondary" onclick="mostrarResumen()">Resumen</button>
+<button class="secondary" onclick="toggleBloques()">Colapsar / Expandir</button>
+<button class="danger" onclick="limpiar()">Limpiar</button>
+</div>
+
+<!-- Modal -->
+<div id="modal" class="modal">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Resumen de Variables Faltantes</h2>
+      <button class="close-btn" onclick="cerrarModal()">✕</button>
+    </div>
+
+    <div id="resumenContenido" class="modal-body"></div>
+
+    <div class="modal-footer">
+      <button class="copy-btn" onclick="copiarResumen()">Copiar Resumen</button>
+      <button class="secondary" onclick="cerrarModal()">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
