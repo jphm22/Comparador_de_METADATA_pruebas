@@ -62,12 +62,12 @@ html2+=crearBloque(b2);
 
 varsSoloEn1.push(varName);
 html1+=crearBloque(b1,"missing");
-html2+=crearBloque("❌ "+varName+" no existe en L2","missing");
+html2+=crearBloque("❌ "+varName+" no existe en MDD ANTERIOR","missing");
 
 }else if(!b1 && b2){
 
 varsSoloEn2.push(varName);
-html1+=crearBloque("❌ "+varName+" no existe en L1","missing");
+html1+=crearBloque("❌ "+varName+" no existe en MDD ACTUAL","missing");
 html2+=crearBloque(b2,"missing");
 }
 
@@ -137,12 +137,12 @@ function mostrarResumen(){
 
 let html="";
 
-html += "<h3 style='color:#003b8e'>Solo en Lienzo 1</h3>";
+html += "<h3 style='color:#003b8e'>Solo en MDD ACTUAL</h3>";
 html += varsSoloEn1.length 
 ? "<ul>"+varsSoloEn1.map(v=>`<li>${v}</li>`).join("")+"</ul>"
 : "<p>Ninguna</p>";
 
-html += "<h3 style='color:#5b2d82'>Solo en Lienzo 2</h3>";
+html += "<h3 style='color:#5b2d82'>Solo en MDD ANTERIOR</h3>";
 html += varsSoloEn2.length 
 ? "<ul>"+varsSoloEn2.map(v=>`<li>${v}</li>`).join("")+"</ul>"
 : "<p>Ninguna</p>";
