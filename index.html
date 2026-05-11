@@ -14,21 +14,26 @@
 </header>
 
 <section class="summary">
-<div class="card">
+<div class="card clickable"
+onclick="filtrarVista('modificada')">
 <h3>Variables Modificadas</h3>
 <span id="modCount">0</span>
 </div>
 
-<div class="card blue">
+<div class="card blue clickable"
+onclick="filtrarVista('solo1')">
 <h3>MDD ACTUAL</h3>
 <span id="only1Count">0</span>
 </div>
 
-<div class="card purple">
+<div class="card purple clickable"
+onclick="filtrarVista('solo2')">
 <h3>MDD ANTERIOR</h3>
 <span id="only2Count">0</span>
 </div>
 </section>
+
+
 
 <div class="container">
 

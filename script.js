@@ -44,7 +44,14 @@ if(b1!==b2){
 
 modificadas++;
 
-const result=compararLineas(b1,b2,i);
+
+const result=compararLineas(
+b1,
+b2,
+i,
+varName
+);
+
 html1+=result.html1;
 html2+=result.html2;
 
@@ -61,14 +68,41 @@ html2+=crearBloque(b2);
 }else if(b1 && !b2){
 
 varsSoloEn1.push(varName);
-html1+=crearBloque(b1,"missing");
-html2+=crearBloque("❌ "+varName+" no existe en MDD ANTERIOR","missing");
+
+html1 += crearBloque(
+b1,
+"missing",
+"solo1",
+varName
+);
+
+html2 += crearBloque(
+"❌ "+varName+
+" no existe en MDD ANTERIOR",
+"missing",
+"solo1",
+varName
+);
 
 }else if(!b1 && b2){
 
 varsSoloEn2.push(varName);
-html1+=crearBloque("❌ "+varName+" no existe en MDD ACTUAL","missing");
-html2+=crearBloque(b2,"missing");
+
+html1 += crearBloque(
+"❌ "+varName+
+" no existe en MDD ACTUAL",
+"missing",
+"solo2",
+varName
+);
+
+html2 += crearBloque(
+b2,
+"missing",
+"solo2",
+varName
+);
+
 }
 
 i++;
@@ -84,36 +118,62 @@ only2Count.innerText=varsSoloEn2.length;
 
 }
 
-function crearBloque(text,clase=""){
-return `<div class="block ${clase}">${escapeHtml(text)}</div>`;
+
+function crearBloque(text, clase="", tipo="normal", variable=""){
+return `
+<div class="block ${clase}"
+     data-tipo="${tipo}"
+     data-variable="${variable}">
+${escapeHtml(text)}
+</div>`;
 }
 
-function compararLineas(t1,t2,index){
+function compararLineas(t1, t2, index, variable){
 
 const l1=t1.split("\n");
 const l2=t2.split("\n");
 const max=Math.max(l1.length,l2.length);
 
-let html1=`<div class="block diff">`;
-let html2=`<div class="block diff">`;
+let html1=`
+<div class="block diff"
+data-tipo="modificada"
+data-variable="${variable}">
+`;
+
+let html2=`
+<div class="block diff"
+data-tipo="modificada"
+data-variable="${variable}">
+`;
 
 for(let i=0;i<max;i++){
-const line1=l1[i]??"";
-const line2=l2[i]??"";
+
+const line1=l1[i] ?? "";
+const line2=l2[i] ?? "";
 
 if(line1!==line2){
-html1+=`<div class="lineDiff">${escapeHtml(line1)}</div>`;
-html2+=`<div class="lineDiff">${escapeHtml(line2)}</div>`;
+
+html1 += `
+<div class="lineDiff">
+${escapeHtml(line1)}
+</div>`;
+
+html2 += `
+<div class="lineDiff">
+${escapeHtml(line2)}
+</div>`;
+
 }else{
-html1+=`<div>${escapeHtml(line1)}</div>`;
-html2+=`<div>${escapeHtml(line2)}</div>`;
+
+html1 += `<div>${escapeHtml(line1)}</div>`;
+html2 += `<div>${escapeHtml(line2)}</div>`;
 }
 }
 
 html1+="</div>";
 html2+="</div>";
 
-return{html1,html2};
+return { html1, html2 };
 }
 
 function nextDiff(panel){
@@ -170,6 +230,39 @@ colapsado=!colapsado;
 document.querySelectorAll(".block").forEach(b=>{
 b.style.display=colapsado?"none":"block";
 });
+}
+
+let filtroActivo = "todos";
+
+function filtrarVista(tipo){
+
+const bloques =
+document.querySelectorAll(".block");
+
+if(filtroActivo === tipo){
+
+bloques.forEach(b=>{
+b.style.display="block";
+});
+
+filtroActivo="todos";
+return;
+}
+
+bloques.forEach(b=>{
+
+const bloqueTipo =
+b.dataset.tipo;
+
+if(bloqueTipo === tipo){
+b.style.display="block";
+}else{
+b.style.display="none";
+}
+
+});
+
+filtroActivo = tipo;
 }
 
 function escapeHtml(text){
